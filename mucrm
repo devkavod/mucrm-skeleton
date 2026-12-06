@@ -1,0 +1,31 @@
+#!/usr/bin/env php
+<?php
+
+/**
+ * CLI MUCRM — uso:
+ *   php mucrm cron:run
+ *   php mucrm jobs:run
+ *   php mucrm migrate
+ *   php mucrm make:model user -m
+ *
+ * Os comandos ficam em console/application.php do engine (pacote
+ * devkavod/mucrm-framework, em vendor/). Este arquivo só prepara o ambiente do
+ * terminal. Lista completa de comandos: php mucrm
+ */
+
+use MUCRM\engine\console\application;
+use MUCRM\engine\console\output;
+use MUCRM\engine\foundation\autoload_runtime;
+
+$base = __DIR__;
+chdir($base);
+
+require $base . '/vendor/autoload.php';
+
+$application = new application();
+
+if ($application->requires_boot(application::command_name($argv))) {
+    autoload_runtime::boot($base);
+}
+
+exit($application->run($argv, output::cli()));

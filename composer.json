@@ -1,0 +1,53 @@
+{
+    "name": "devkavod/mucrm-skeleton",
+    "description": "Esqueleto de aplicação do MUCRM Game Framework.",
+    "type": "project",
+    "license": "MIT",
+    "homepage": "https://mucrm.com.br",
+    "keywords": [
+        "mucrm",
+        "framework",
+        "skeleton",
+        "game-framework",
+        "game-server",
+        "mmorpg",
+        "mu-online",
+        "cms"
+    ],
+    "authors": [
+        {
+            "name": "André Junior de Souza",
+            "email": "ajdesigneroficial@gmail.com",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "docs": "https://mucrm.com.br/docs",
+        "issues": "https://github.com/devkavod/mucrm-skeleton/issues",
+        "source": "https://github.com/devkavod/mucrm-skeleton"
+    },
+    "require": {
+        "php": "^8.1",
+        "devkavod/mucrm-framework": "^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "MUCRM\\": "app/"
+        },
+        "files": [
+            "bootstrap/helpers.php"
+        ]
+    },
+    "scripts": {
+        "post-create-project-cmd": [
+            "@php -r \"file_put_contents('config/system.php', preg_replace('/(?<=.app_key. => .)(?=.,)/', bin2hex(random_bytes(32)), file_get_contents('config/system.php'), 1));\""
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

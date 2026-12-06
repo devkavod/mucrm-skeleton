@@ -1,0 +1,11 @@
+# Texto gravado no repositório sempre em LF; o checkout segue o core.autocrlf de cada máquina.
+* text=auto
+
+*.png binary
+*.jpg binary
+*.gif binary
+*.ico binary
+*.webp binary
+
+# O CLI precisa de LF para o shebang funcionar em Linux/macOS.
+mucrm text eol=lf
