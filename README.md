@@ -61,19 +61,23 @@ Ao final da criação, o Composer gera uma `app_key` aleatória em `config/syste
 
 ## Frontend com Inertia (Vue ou React)
 
-As views `.mucrm.php` funcionam sem nenhuma etapa de build. Para páginas em Vue ou React,
-com navegação sem recarregar a página, instale o Inertia (requer Node.js 20.19+ ou 22.12+):
+O projeto nasce na stack `php`: views `.mucrm.php` em `themes/default/php/`, sem nenhuma
+etapa de build. A stack fica em `config/system.php` (`'stack' => 'php'`). Para páginas em
+Vue ou React, com navegação sem recarregar a página, publique o Inertia no tema ativo
+(requer Node.js 20.19+ ou 22.12+):
 
 ```bash
-php mucrm inertia:install vue      # ou: php mucrm inertia:install react
+php mucrm publish:inertia vue      # ou: php mucrm publish:inertia react
 npm install
 npm run dev                        # desenvolvimento; em produção: npm run build
 ```
 
 O comando cria `themes/default/vue/` (ou `react/`) com o app, o layout e a página
-`Welcome`, a root view `themes/default/app.mucrm.php`, o middleware
-`app/http/middlewares/handle_inertia_requests.php` (props de toda página), o
-`config/inertia.php` e o `vite.config.js`, e faz a home renderizar a página `Welcome`.
+`Welcome`, a root view `themes/default/app.mucrm.php` e o `vite.config.js`, e grava
+`'stack' => 'vue'` no `config/system.php`. Ele nunca sobrescreve: se algum desses arquivos
+já existir, nada é criado. Também não instala nada: confere o `package.json` e mostra o que
+falta. Não há middleware nem configuração para mexer: só se precisar mudar um padrão,
+`php mucrm publish:inertia --config` gera o `config/inertia.php`.
 
 No handler, devolva a página com as props:
 
@@ -81,7 +85,7 @@ No handler, devolva a página com as props:
 return inertia('servers/Index', ['servers' => server::all()]);
 ```
 
-As rotas nomeadas chegam sozinhas ao JavaScript: `route('servers.show', { slug })`
+As rotas nomeadas chegam sozinhas ao JavaScript: `to('servers.show', { slug })`
 funciona no Vue e no React sem declarar nada.
 
 ## Estrutura
@@ -109,7 +113,7 @@ routes/
   web.php                 Rotas web
   api.php                 Rotas de API (prefixo /api, sem CSRF)
 storage/                  Logs, cache e arquivos gerados (não versionados)
-themes/default/           Views e layouts (*.mucrm.php)
+themes/default/php/       Views e layouts (*.mucrm.php) da stack php
 index.php                 Front controller
 mucrm                     Linha de comando
 ```
@@ -122,7 +126,8 @@ O namespace `MUCRM\` aponta para `app/` (PSR-4). O engine usa `MUCRM\engine\` e 
 ```bash
 php mucrm                          # Lista os comandos
 php mucrm make:model post -m       # Model + migration
-php mucrm make:handler post        # Handler
+php mucrm make:handler Post        # Handler + view (ou página Vue/React, conforme a stack)
+php mucrm make:page About          # Só a view (ou a página)
 php mucrm migrate                  # Executa as migrations pendentes
 php mucrm cache:compile            # Compila configurações e rotas (produção)
 ```

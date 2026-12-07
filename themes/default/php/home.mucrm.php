@@ -13,7 +13,7 @@
         <li>Configure o banco e o e-mail em <code>config/system.php</code>.</li>
         <li>Crie as tabelas: <code>php mucrm migrate</code>.</li>
         <li>Adicione rotas em <code>routes/web.php</code> e handlers em <code>app/http/</code>.</li>
-        <li>Edite esta página em <code>themes/default/home.mucrm.php</code>.</li>
+        <li>Edite esta página em <code>themes/default/php/home.mucrm.php</code>.</li>
     </ol>
 
     <p style="margin: 0; font-size: .875rem; color: #64748b;">

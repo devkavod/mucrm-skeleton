@@ -7,7 +7,7 @@ use MUCRM\http\handler;
 class home_handler extends handler
 {
     /**
-     * Página inicial: renderiza themes/{tema}/home.mucrm.php dentro de _layouts/app.
+     * Página inicial: renderiza themes/{tema}/php/home.mucrm.php dentro de _layouts/app.
      *
      * @return mixed
      */
