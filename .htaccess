@@ -26,14 +26,14 @@ RewriteRule ^(app|bootstrap|config|database|routes|storage|vendor|node_modules|r
 # Views só são renderizadas pelo engine, nunca acessadas direto.
 RewriteRule \.mucrm\.php$ - [F,L,NC]
 
-# Fonte React dos temas não é pública. O navegador só recebe public/build.
-RewriteRule ^themes/.*/react/ - [F,L,NC]
-RewriteRule \.(jsx|tsx)$ - [F,L,NC]
+# Fonte Vue/React dos temas não é pública. O navegador só recebe public/build.
+RewriteRule ^themes/.*/(react|vue)/ - [F,L,NC]
+RewriteRule \.(jsx|tsx|vue)$ - [F,L,NC]
 
 RewriteRule ^public/hot$ - [F,L,NC]
 
 
-<FilesMatch "\.(env|log|cache|sql|bak|backup|zip|rar|7z|gz|tar|tgz|bz2|sh|bat|cmd|ps1|pem|key|crt|cer|pfx|jsx|tsx)$">
+<FilesMatch "\.(env|log|cache|sql|bak|backup|zip|rar|7z|gz|tar|tgz|bz2|sh|bat|cmd|ps1|pem|key|crt|cer|pfx|jsx|tsx|vue)$">
     Require all denied
 </FilesMatch>
 

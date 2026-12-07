@@ -59,6 +59,31 @@ Ao final da criação, o Composer gera uma `app_key` aleatória em `config/syste
    O servidor embutido do PHP (`php -S`) não serve: o roteador lê o caminho do parâmetro
    `route`, que é preenchido pela regra de reescrita.
 
+## Frontend com Inertia (Vue ou React)
+
+As views `.mucrm.php` funcionam sem nenhuma etapa de build. Para páginas em Vue ou React,
+com navegação sem recarregar a página, instale o Inertia (requer Node.js 20.19+ ou 22.12+):
+
+```bash
+php mucrm inertia:install vue      # ou: php mucrm inertia:install react
+npm install
+npm run dev                        # desenvolvimento; em produção: npm run build
+```
+
+O comando cria `themes/default/vue/` (ou `react/`) com o app, o layout e a página
+`Welcome`, a root view `themes/default/app.mucrm.php`, o middleware
+`app/http/middlewares/handle_inertia_requests.php` (props de toda página), o
+`config/inertia.php` e o `vite.config.js`, e faz a home renderizar a página `Welcome`.
+
+No handler, devolva a página com as props:
+
+```php
+return inertia('servers/Index', ['servers' => server::all()]);
+```
+
+As rotas nomeadas chegam sozinhas ao JavaScript: `route('servers.show', { slug })`
+funciona no Vue e no React sem declarar nada.
+
 ## Estrutura
 
 ```
