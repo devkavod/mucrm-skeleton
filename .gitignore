@@ -3,6 +3,7 @@
 /public/build/
 /public/hot
 /storage/framework/migrate.lock
+/storage/framework/down
 
 # Ambiente local
 .env
