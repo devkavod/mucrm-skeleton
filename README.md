@@ -62,7 +62,7 @@ aleatória em `config/system.php`.
 
 ## Frontend com Inertia (Vue ou React)
 
-O projeto nasce na stack `php`: views `.mucrm.php` em `themes/default/php/`, sem nenhuma
+O projeto nasce na stack `php`: views `.mucrm.php` em `themes/default/`, sem nenhuma
 etapa de build. A stack fica em `config/system.php` (`'stack' => 'php'`). Para páginas em
 Vue ou React, com navegação sem recarregar a página, publique o Inertia no tema ativo
 (requer Node.js 20.19+ ou 22.12+):
@@ -114,7 +114,7 @@ routes/
   web.php                 Rotas web
   api.php                 Rotas de API (prefixo /api, sem CSRF)
 storage/                  Logs, cache e arquivos gerados (não versionados)
-themes/default/php/       Views e layouts (*.mucrm.php) da stack php
+themes/default/           Views e layouts (*.mucrm.php) da stack php
 index.php                 Front controller
 mucrm                     Linha de comando
 ```

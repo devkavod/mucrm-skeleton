@@ -10,7 +10,7 @@ return [
     // Tema ativo (pasta em themes/).
     'theme' => 'default',
 
-    // Stack das views: php (themes/{tema}/php/*.mucrm.php), vue ou react.
+    // Stack das views: php (themes/{tema}/*.mucrm.php), vue ou react.
     // Vue/React: php mucrm publish:inertia vue (ou react) prepara o tema e muda este valor.
     'stack' => 'php',
 

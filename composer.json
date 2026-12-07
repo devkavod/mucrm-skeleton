@@ -28,7 +28,7 @@
     },
     "require": {
         "php": "^8.1",
-        "devkavod/mucrm-framework": "^2.4"
+        "devkavod/mucrm-framework": "^2.5.1"
     },
     "autoload": {
         "psr-4": {
