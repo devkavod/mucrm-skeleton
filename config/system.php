@@ -19,7 +19,7 @@ return [
     'url' => '',
 
     // Chave da aplicação: assina os jobs da fila. O composer create-project gera uma
-    // automaticamente; para gerar outra: php -r "echo bin2hex(random_bytes(32));"
+    // automaticamente; se estiver vazia: php mucrm key:generate
     'app_key' => '',
 
     // local ou production. Em produção, desligue o debug.

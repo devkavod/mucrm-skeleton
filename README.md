@@ -33,7 +33,8 @@ Ou direto com o Composer:
 composer create-project devkavod/mucrm-skeleton meu-projeto
 ```
 
-Ao final da criação, o Composer gera uma `app_key` aleatória em `config/system.php`.
+Ao final da criação, o Composer roda `php mucrm key:generate`, que grava uma `app_key`
+aleatória em `config/system.php`.
 
 ## Primeiros passos
 
@@ -141,8 +142,8 @@ Para o agendador e a fila, configure o cron do servidor:
 ## Antes de ir para produção
 
 - Em `config/system.php`, use `'environment' => 'production'` e `'debug' => false`.
-- Confira se a `app_key` foi gerada (64 caracteres). Se estiver vazia, gere uma com
-  `php -r "echo bin2hex(random_bytes(32));"`.
+- Confira se a `app_key` foi gerada (64 caracteres). Se estiver vazia, rode
+  `php mucrm key:generate`.
 - Rode `php mucrm cache:compile`.
 - Não versione `config/system.php` com senhas reais.
 
