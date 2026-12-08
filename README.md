@@ -39,7 +39,7 @@ aleatória em `config/system.php`.
 ## Primeiros passos
 
 1. Configure o banco, a URL e o e-mail em `config/system.php`.
-2. Crie as tabelas:
+2. Crie as tabelas (com `--seed`, grava também os dados de `database/seeders`):
 
    ```bash
    php mucrm migrate
@@ -74,17 +74,32 @@ npm run dev                        # desenvolvimento; em produção: npm run bui
 ```
 
 O comando cria `themes/default/vue/` (ou `react/`) com o app, o layout e a página
-`Welcome`, a root view `themes/default/app.mucrm.php` e o `vite.config.js`, e grava
-`'stack' => 'vue'` no `config/system.php`. Ele nunca sobrescreve: se algum desses arquivos
-já existir, nada é criado. Também não instala nada: confere o `package.json` e mostra o que
-falta. Não há middleware nem configuração para mexer: só se precisar mudar um padrão,
-`php mucrm publish:inertia --config` gera o `config/inertia.php`.
+`Welcome`, a root view `themes/default/app.mucrm.php`, o `vite.config.js` e o
+`config/inertia.php`, e grava `'stack' => 'vue'` no `config/system.php`. Ele nunca
+sobrescreve: se algum desses arquivos já existir, nada é criado. Também não instala nada:
+confere o `package.json` e mostra o que falta. Não há middleware para registrar.
 
 No handler, devolva a página com as props:
 
 ```php
 return inertia('servers/Index', ['servers' => server::all()]);
 ```
+
+O que toda página recebe (nome da loja, menu...) fica no `config/inertia.php`, em `shared`:
+
+```php
+'shared' => [
+    'store' => fn () => ['name' => config('app.server.name')],
+    'menu'  => fn () => category::menu(),
+],
+```
+
+Sempre com `fn () =>`: o valor é calculado quando a página é montada, e não ao carregar o
+config (em toda requisição, até no CLI, e congelado pelo `cache:compile` em produção).
+
+O layout fica na própria página: `defineOptions({ layout: AppLayout })`. Para um cadastro,
+`php mucrm make:handler Admin/Products --resource` cria o handler e uma página por tela
+(`Index`, `Create` e `Edit`).
 
 As rotas nomeadas chegam sozinhas ao JavaScript: `to('servers.show', { slug })`
 funciona no Vue e no React sem declarar nada.
@@ -109,6 +124,7 @@ config/
   app.php                 Nome e URL base
   system.php              Banco, tema, app_key, e-mail e ambiente
 database/migrations/      Migrations (usuários, fila e tokens de API)
+database/seeders/         Seeders (php mucrm db:seed roda o database_seeder)
 public/                   Arquivos estáticos (src('images/logo.png'))
 routes/
   web.php                 Rotas web
@@ -130,6 +146,9 @@ php mucrm make:model post -m       # Model + migration
 php mucrm make:handler Post        # Handler + view (ou página Vue/React, conforme a stack)
 php mucrm make:page About          # Só a view (ou a página)
 php mucrm migrate                  # Executa as migrations pendentes
+php mucrm make:seeder brand        # Seeder em database/seeders
+php mucrm db:seed                  # Grava os dados dos seeders
+php mucrm migrate:refresh --seed   # Recria as tabelas e grava os dados de novo
 php mucrm cache:compile            # Compila configurações e rotas (produção)
 ```
 
