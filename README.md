@@ -186,6 +186,9 @@ Para o agendador e a fila, configure o cron do servidor:
   php mucrm migrate --force
   ```
 
+- Depois do deploy, `php mucrm about` mostra o que está errado (banco, `.env`, pastas) e
+  `https://seusite/up` responde 200 com o site e o banco no ar (bom para o monitor de uptime).
+
 ## Atualizando o framework
 
 ```bash
