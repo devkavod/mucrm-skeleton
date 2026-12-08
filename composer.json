@@ -1,6 +1,6 @@
 {
     "name": "devkavod/mucrm-skeleton",
-    "description": "Esqueleto de aplicação do MUCRM Game Framework.",
+    "description": "A aplicação base do MUCRM Framework.",
     "type": "project",
     "license": "MIT",
     "homepage": "https://mucrm.com.br",
@@ -8,11 +8,8 @@
         "mucrm",
         "framework",
         "skeleton",
-        "game-framework",
-        "game-server",
-        "mmorpg",
-        "mu-online",
-        "cms"
+        "php",
+        "web"
     ],
     "authors": [
         {
