@@ -33,12 +33,12 @@ Ou direto com o Composer:
 composer create-project devkavod/mucrm-skeleton meu-projeto
 ```
 
-Ao final da criação, o Composer roda `php mucrm key:generate`, que grava uma `app_key`
-aleatória em `config/system.php`.
+Ao final da criação, o Composer copia o `.env.example` para `.env` e roda
+`php mucrm key:generate`, que grava uma `APP_KEY` aleatória no `.env`.
 
 ## Primeiros passos
 
-1. Configure o banco, a URL e o e-mail em `config/system.php`.
+1. Configure o banco, a URL e o e-mail no `.env` (o `config/system.php` lê de lá com `env()`).
 2. Crie as tabelas (com `--seed`, grava também os dados de `database/seeders`):
 
    ```bash
@@ -128,12 +128,15 @@ app/
   shared/
     jobs/                 Jobs da fila e do agendador
     models/               Models (php mucrm make:model)
+  permissions.php         Quem pode o quê: can('product.edit', $product)
 bootstrap/
   app.php                 Inicializa o kernel
   helpers.php             Funções globais da aplicação
 config/
-  app.php                 Nome e URL base
-  system.php              Banco, tema, app_key, e-mail e ambiente
+  app.php                 Nome do site (APP_NAME)
+  system.php              Tema, stack, banco, app_key, e-mail e ambiente (lidos do .env)
+  storage.php             Discos dos uploads: public, private e s3 (FILESYSTEM_DISK)
+.env                      Configuração desta máquina, fora do Git (.env.example vai no Git)
 database/migrations/      Migrations (usuários, fila e tokens de API)
 database/seeders/         Seeders (php mucrm db:seed roda o database_seeder)
 public/                   Raiz do site: index.php e arquivos estáticos (src('images/logo.png'))
@@ -170,11 +173,18 @@ Para o agendador e a fila, configure o cron do servidor:
 
 ## Antes de ir para produção
 
-- Em `config/system.php`, use `'environment' => 'production'` e `'debug' => false`.
-- Confira se a `app_key` foi gerada (64 caracteres). Se estiver vazia, rode
+- No servidor, crie o `.env` (`cp .env.example .env`) com `APP_ENV=production`,
+  `APP_DEBUG=false` e os dados do banco. O `.env` nunca vai para o Git.
+- Confira se a `APP_KEY` foi gerada (64 caracteres). Se estiver vazia, rode
   `php mucrm key:generate`.
-- Rode `php mucrm cache:compile`.
-- Não versione `config/system.php` com senhas reais.
+- Rode `php mucrm cache:compile` (depois de mudar o `.env`, `php mucrm cache:clear`).
+- Deploy por releases (pasta `current`): marque o `.env` como arquivo compartilhado, junto
+  com `storage/` e `public/uploads/`, e rode a cada release:
+
+  ```bash
+  composer install --no-dev --optimize-autoloader
+  php mucrm migrate --force
+  ```
 
 ## Atualizando o framework
 

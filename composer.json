@@ -42,7 +42,7 @@
     },
     "require": {
         "php": "^8.1",
-        "devkavod/mucrm-framework": "^3.1"
+        "devkavod/mucrm-framework": "^3.3"
     },
     "autoload": {
         "psr-4": {
@@ -54,6 +54,7 @@
     },
     "scripts": {
         "post-create-project-cmd": [
+            "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php mucrm storage:prepare",
             "@php mucrm key:generate"
         ],

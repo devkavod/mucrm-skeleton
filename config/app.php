@@ -3,15 +3,14 @@
 /**
  * Dados da aplicação usados nas views e no layout. Leia com config('app.chave').
  *
+ * A URL do site é o APP_URL do .env (config('app.base_url') a calcula).
+ *
  * Documentação: https://mucrm.com.br/docs
  */
 
 return [
-    // URL usada nas meta tags (canonical, og:url).
-    'base_url' => '',
-
     'server' => [
-        // Nome exibido no título das páginas.
-        'name' => 'MUCRM',
+        // Nome do site: título das páginas e app.name das páginas Vue/React.
+        'name' => env('APP_NAME', 'MUCRM'),
     ],
 ];
