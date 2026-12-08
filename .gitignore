@@ -2,6 +2,8 @@
 /node_modules/
 /public/build/
 /public/hot
+/public/themes/
+/public/modules/
 /storage/framework/migrate.lock
 /storage/framework/down
 

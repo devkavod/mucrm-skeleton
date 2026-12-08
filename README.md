@@ -16,7 +16,7 @@ instalado pelo Composer em `vendor/`.
 - Composer 2
 - Extensões PHP: `pdo`, `json`, `openssl`, `curl`
 - Driver PDO do seu banco: `pdo_mysql`, `pdo_sqlsrv`, `pdo_dblib` ou `pdo_pgsql`
-- Apache com `mod_rewrite` (ou outro servidor que envie tudo para `index.php`)
+- Apache com `mod_rewrite` ou nginx (o domínio aponta para `public/`)
 
 ## Criando um projeto
 
@@ -45,20 +45,31 @@ aleatória em `config/system.php`.
    php mucrm migrate
    ```
 
-3. Sirva a pasta do projeto pelo Apache com `mod_rewrite` (ex.: XAMPP). O `.htaccess`
-   já envia as requisições para `index.php` e bloqueia as pastas internas. Funciona na raiz
-   de um virtual host ou numa subpasta (`http://localhost/meu-projeto`).
+3. Rode o servidor de desenvolvimento:
 
-   No nginx, use a mesma regra:
-
-   ```nginx
-   location / {
-       try_files $uri $uri/ /index.php?route=$uri&$args;
-   }
+   ```bash
+   php mucrm serve        # http://127.0.0.1:8000
    ```
 
-   O servidor embutido do PHP (`php -S`) não serve: o roteador lê o caminho do parâmetro
-   `route`, que é preenchido pela regra de reescrita.
+   Ou sirva pelo Apache (ex.: XAMPP em `http://localhost/meu-projeto`): o `.htaccess` da
+   raiz manda tudo para `public/`.
+
+## Servidor web
+
+A raiz do site é a pasta `public/`, como no Laravel: só ela fica acessível pelo navegador.
+Em produção, aponte o domínio para `public/`. No nginx, a configuração padrão de Laravel
+dos painéis de VPS já serve:
+
+```nginx
+root /var/www/meu-projeto/public;
+
+location / {
+    try_files $uri $uri/ /index.php?$query_string;
+}
+```
+
+Em hospedagem compartilhada que não deixa trocar a pasta do domínio, envie o projeto
+inteiro: o `.htaccess` da raiz manda todos os pedidos para `public/`.
 
 ## Frontend com Inertia (Vue ou React)
 
@@ -125,13 +136,12 @@ config/
   system.php              Banco, tema, app_key, e-mail e ambiente
 database/migrations/      Migrations (usuários, fila e tokens de API)
 database/seeders/         Seeders (php mucrm db:seed roda o database_seeder)
-public/                   Arquivos estáticos (src('images/logo.png'))
+public/                   Raiz do site: index.php e arquivos estáticos (src('images/logo.png'))
 routes/
   web.php                 Rotas web
   api.php                 Rotas de API (prefixo /api, sem CSRF)
 storage/                  Logs, cache e arquivos gerados (não versionados)
 themes/default/           Views e layouts (*.mucrm.php) da stack php
-index.php                 Front controller
 mucrm                     Linha de comando
 ```
 
