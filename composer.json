@@ -8,8 +8,25 @@
         "mucrm",
         "framework",
         "skeleton",
+        "starter-kit",
+        "boilerplate",
         "php",
-        "web"
+        "php-framework",
+        "web-framework",
+        "full-stack",
+        "mvc",
+        "inertia",
+        "vue",
+        "react",
+        "vite",
+        "game",
+        "game-framework",
+        "game-server",
+        "mmorpg",
+        "mu-online",
+        "cms",
+        "web-panel",
+        "admin-panel"
     ],
     "authors": [
         {
