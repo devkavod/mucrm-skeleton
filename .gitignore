@@ -4,6 +4,7 @@
 /public/hot
 /public/themes/
 /public/modules/
+/public/uploads/
 /storage/framework/migrate.lock
 /storage/framework/down
 
