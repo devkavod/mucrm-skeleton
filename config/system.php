@@ -32,6 +32,32 @@ return [
 
     'timezone' => env('APP_TIMEZONE', 'America/Sao_Paulo'),
 
+    // Idioma das frases do motor (validação, páginas de erro). Sem estas chaves, pt_BR.
+    'locale' => env('APP_LOCALE', 'pt_BR'),
+    'fallback_locale' => env('APP_FALLBACK_LOCALE', 'pt_BR'),
+
+    // Drivers de estado. file/native/database = um processo; redis = vários (php mucrm docker).
+    'cache' => [
+        'default' => env('CACHE_DRIVER', 'file'),
+        'redis' => env('CACHE_REDIS', 'default'),
+    ],
+    'session' => [
+        'driver' => env('SESSION_DRIVER', 'native'),
+        'redis' => env('SESSION_REDIS', 'default'),
+    ],
+    'queue' => [
+        'default' => env('QUEUE_DRIVER', 'database'),
+        'redis' => env('QUEUE_REDIS', 'default'),
+    ],
+    'redis' => [
+        'default' => [
+            'host' => env('REDIS_HOST', '127.0.0.1'),
+            'port' => env('REDIS_PORT', 6379),
+            'password' => env('REDIS_PASSWORD', null),
+            'database' => env('REDIS_DB', 0),
+        ],
+    ],
+
     'database' => [
         // mysql, sqlsrv, dblib ou pgsql
         'default' => env('DB_CONNECTION', 'mysql'),
