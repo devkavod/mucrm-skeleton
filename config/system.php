@@ -120,6 +120,11 @@ return [
                 'database' => env('DB_DATABASE', 'mucrm'),
                 'username' => env('DB_USERNAME', 'sa'),
                 'password' => env('DB_PASSWORD', ''),
+                // Vazio: padrão do driver ODBC (o 18 criptografa e confere o certificado).
+                // encrypt: true, false ou 'strict'. trust_server_certificate=true aceita
+                // certificado autoassinado (só em desenvolvimento e teste).
+                'encrypt' => env('DB_ENCRYPT', ''),
+                'trust_server_certificate' => env('DB_TRUST_SERVER_CERTIFICATE', ''),
             ],
         ],
 
