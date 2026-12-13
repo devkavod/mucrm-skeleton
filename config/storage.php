@@ -23,7 +23,9 @@ return [
             'url'    => '/uploads',
         ],
 
-        // Arquivos privados (notas fiscais, backups): fora de public/ e sem URL.
+        // Arquivos privados (notas fiscais, backups): fora de public/ e sem URL pública.
+        // Para entregar: storage::download(...) no handler ou um link que vence,
+        // storage::temporary_url('notas/0042.pdf', 10, 'private').
         'private' => [
             'driver' => 'local',
             'root'   => 'storage/app',
