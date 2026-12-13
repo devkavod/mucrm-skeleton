@@ -8,16 +8,16 @@
     "packages": [
         {
             "name": "devkavod/mucrm-framework",
-            "version": "3.42.0",
+            "version": "3.42.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/devkavod/mucrm-framework.git",
-                "reference": "1515a21309f2f3293f6f32c6ff325f88e9218986"
+                "reference": "6d6ca3922f696e8941370d9e5dda8af8aadc517c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/1515a21309f2f3293f6f32c6ff325f88e9218986",
-                "reference": "1515a21309f2f3293f6f32c6ff325f88e9218986",
+                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/6d6ca3922f696e8941370d9e5dda8af8aadc517c",
+                "reference": "6d6ca3922f696e8941370d9e5dda8af8aadc517c",
                 "shasum": ""
             },
             "require": {
@@ -115,7 +115,7 @@
                 "issues": "https://github.com/devkavod/mucrm-framework/issues",
                 "source": "https://github.com/devkavod/mucrm-framework"
             },
-            "time": "2026-12-13T17:29:01+00:00"
+            "time": "2026-12-13T18:09:28+00:00"
         },
         {
             "name": "phpmailer/phpmailer",
