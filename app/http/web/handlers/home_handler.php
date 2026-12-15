@@ -13,6 +13,6 @@ class home_handler extends handler
      */
     public function index()
     {
-        return $this->view('home')->title('Bem-vindo ao MUCRM');
+        return $this->view('home')->title(__('app.welcome'));
     }
 }

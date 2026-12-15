@@ -6,6 +6,8 @@
  */
 
 use MUCRM\engine\support\facades\uri;
-use MUCRM\http\web\handlers\home_handler;
+use MUCRM\http\web\handlers\{home_handler, locale_handler};
 
 uri::get('/', [home_handler::class, 'index'])->name('home');
+
+uri::get('/locale/{locale:string}', [locale_handler::class, 'switch'])->name('locale.switch');
