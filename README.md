@@ -137,7 +137,7 @@ config/
   system.php              Tema, stack, banco, app_key, e-mail e ambiente (lidos do .env)
   storage.php             Discos dos uploads: public, private e s3 (FILESYSTEM_DISK)
 .env                      Configuração desta máquina, fora do Git (.env.example vai no Git)
-database/migrations/      Migrations (usuários, fila e tokens de API)
+database/migrations/      Migrations (usuários, fila, tokens de API e "continuar conectado")
 database/seeders/         Seeders (php mucrm db:seed roda o database_seeder)
 public/                   Raiz do site: index.php e arquivos estáticos (src('images/logo.png'))
 routes/
