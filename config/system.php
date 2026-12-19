@@ -191,11 +191,22 @@ return [
         'schedule' => '0 3 * * *',
     ],
 
+    // WebSocket: avisos na tela sem recarregar. Precisa do php mucrm websocket:serve rodando
+    // (no servidor, com Supervisor ou systemd). Documentação: mail/websocket.
+    'websocket' => [
+        'enabled' => env('WEBSOCKET_ENABLED', false),
+        // Onde o servidor escuta: só dentro da máquina; o Nginx ou o Apache repassa o /ws
+        'host' => env('WEBSOCKET_HOST', '127.0.0.1'),
+        'port' => env('WEBSOCKET_PORT', 8090),
+        // Endereço para o navegador. Vazio: ws://localhost:8090/ws em local e /ws do site em produção
+        'url' => env('WEBSOCKET_URL', ''),
+    ],
+
     // GET /up: o balanceador e o monitor de uptime. Checagens do projeto em app/health.php.
     // GET /up?detail=1 mostra mensagem, tempo e números; pede o HEALTH_TOKEN.
     'health' => [
-        // database, cache (só com Redis), queue, storage e disk
-        'checks' => ['database', 'cache', 'queue', 'storage', 'disk'],
+        // database, cache (só com Redis), queue, storage, disk e websocket (só se estiver ligado)
+        'checks' => ['database', 'cache', 'queue', 'storage', 'disk', 'websocket'],
         'token' => env('HEALTH_TOKEN', ''),
         // Job pronto esperando mais que isso (segundos) deixa a fila em alerta; 0 desliga
         'queue_max_delay_seconds' => 300,

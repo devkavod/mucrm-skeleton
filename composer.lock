@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "e3c4c9f9889b1935b85d514a902a5652",
+    "content-hash": "de069304503cb1da10203a5c71aab222",
     "packages": [
         {
             "name": "devkavod/mucrm-framework",
-            "version": "3.47.0",
+            "version": "3.49.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/devkavod/mucrm-framework.git",
-                "reference": "81cfdd31561300ef5fd45e84da36445191bba073"
+                "reference": "1ceaedb190d445401e004a69963d023f952a3c74"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/81cfdd31561300ef5fd45e84da36445191bba073",
-                "reference": "81cfdd31561300ef5fd45e84da36445191bba073",
+                "url": "https://api.github.com/repos/devkavod/mucrm-framework/zipball/1ceaedb190d445401e004a69963d023f952a3c74",
+                "reference": "1ceaedb190d445401e004a69963d023f952a3c74",
                 "shasum": ""
             },
             "require": {
@@ -115,7 +115,7 @@
                 "issues": "https://github.com/devkavod/mucrm-framework/issues",
                 "source": "https://github.com/devkavod/mucrm-framework"
             },
-            "time": "2026-12-18T19:34:26+00:00"
+            "time": "2026-12-19T01:26:12+00:00"
         },
         {
             "name": "phpmailer/phpmailer",
