@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://mucrm.com.br">
-    <img src="https://mucrm.com.br/logo.png" alt="MUCRM" width="220">
+    <img src="https://mucrm.com.br/docs/icon.png" alt="MUCRM" width="96">
   </a>
 </p>
 
@@ -39,6 +39,8 @@ Ao final da criação, o Composer copia o `.env.example` para `.env` e roda
 ## Primeiros passos
 
 1. Configure o banco, a URL e o e-mail no `.env` (o `config/system.php` lê de lá com `env()`).
+   Cache, sessão e fila já vêm prontos em arquivo e banco. Para usar Redis, troque
+   `CACHE_DRIVER`, `SESSION_DRIVER` e `QUEUE_DRIVER` para `redis` e ajuste os `REDIS_*`.
 2. Crie as tabelas (com `--seed`, grava também os dados de `database/seeders`):
 
    ```bash
@@ -93,7 +95,7 @@ confere o `package.json` e mostra o que falta. Não há middleware para registra
 No handler, devolva a página com as props:
 
 ```php
-return inertia('servers/Index', ['servers' => server::all()]);
+return inertia('customers/Index', ['customers' => customer::all()]);
 ```
 
 O que toda página recebe (nome da loja, menu...) fica no `config/inertia.php`, em `shared`:
@@ -112,7 +114,7 @@ O layout fica na própria página: `defineOptions({ layout: AppLayout })`. Para 
 `php mucrm make:handler Admin/Products --resource` cria o handler e uma página por tela
 (`Index`, `Create` e `Edit`).
 
-As rotas nomeadas chegam sozinhas ao JavaScript: `to('servers.show', { slug })`
+As rotas nomeadas chegam sozinhas ao JavaScript: `to('customers.show', { slug })`
 funciona no Vue e no React sem declarar nada.
 
 ## Estrutura
@@ -139,7 +141,7 @@ config/
 .env                      Configuração desta máquina, fora do Git (.env.example vai no Git)
 database/migrations/      Migrations (usuários, fila, tokens de API e "continuar conectado")
 database/seeders/         Seeders (php mucrm db:seed roda o database_seeder)
-public/                   Raiz do site: index.php e arquivos estáticos (src('images/logo.png'))
+public/                   Raiz do site: index.php e arquivos estáticos (src('images/icon.png'))
 routes/
   web.php                 Rotas web
   api.php                 Rotas de API (prefixo /api, sem CSRF)
