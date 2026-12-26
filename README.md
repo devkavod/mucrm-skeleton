@@ -41,6 +41,7 @@ Ao final da criação, o Composer copia o `.env.example` para `.env` e roda
 1. Configure o banco, a URL e o e-mail no `.env` (o `config/system.php` lê de lá com `env()`).
    Cache, sessão e fila já vêm prontos em arquivo e banco. Para usar Redis, troque
    `CACHE_DRIVER`, `SESSION_DRIVER` e `QUEUE_DRIVER` para `redis` e ajuste os `REDIS_*`.
+   O e-mail nasce em `MAIL_DRIVER=log`: a mensagem vai para `storage/logs`, sem enviar.
 2. Crie as tabelas (com `--seed`, grava também os dados de `database/seeders`):
 
    ```bash
@@ -76,9 +77,13 @@ inteiro: o `.htaccess` da raiz manda todos os pedidos para `public/`.
 ## Frontend com Inertia (Vue ou React)
 
 O projeto nasce na stack `php`: views `.mucrm.php` em `themes/default/`, sem nenhuma
-etapa de build. A stack fica em `config/system.php` (`'stack' => 'php'`). Para páginas em
-Vue ou React, com navegação sem recarregar a página, publique o Inertia no tema ativo
-(requer Node.js 20.19+ ou 22.12+):
+etapa de build. A stack fica em `config/system.php` (`'stack' => 'php'`).
+
+Quem cria com `mucrm new meu-projeto --vue` (ou `--react`) já recebe tudo pronto: rode só o
+`npm install` e o `npm run dev` (requer Node.js 20.19+ ou 22.12+).
+
+Se o projeto nasceu em PHP e agora vai ter páginas em Vue ou React, publique o Inertia no
+tema ativo:
 
 ```bash
 php mucrm publish:inertia vue      # ou: php mucrm publish:inertia react
@@ -91,6 +96,15 @@ O comando cria `themes/default/vue/` (ou `react/`) com o app, o layout e a pági
 `config/inertia.php`, e grava `'stack' => 'vue'` no `config/system.php`. Ele nunca
 sobrescreve: se algum desses arquivos já existir, nada é criado. Também não instala nada:
 confere o `package.json` e mostra o que falta. Não há middleware para registrar.
+
+O mesmo projeto pode ter mais de uma stack, por exemplo para vender o sistema em Vue e em
+React. O `publish:stack` acrescenta as pastas a um tema, sem mudar a stack em uso:
+
+```bash
+php mucrm publish:stack --vue --react                      # no tema ativo
+php mucrm publish:stack --react --theme=premium            # em outro tema
+php mucrm publish:stack --react --theme=premium --activate # passa a usar o novo
+```
 
 No handler, devolva a página com as props:
 
@@ -153,6 +167,16 @@ mucrm                     Linha de comando
 O namespace `MUCRM\` aponta para `app/` (PSR-4). O engine usa `MUCRM\engine\` e fica em
 `vendor/devkavod/mucrm-framework`.
 
+## Testes
+
+```bash
+composer test
+```
+
+Os testes ficam em `tests/feature` e `tests/unit` (`php mucrm make:test nome`). Os que usam
+banco leem o `.env.testing`: crie o banco dele antes. O PHPUnit instalado roda em todas as
+versões de PHP suportadas, do 8.1 ao 8.5.
+
 ## Linha de comando
 
 ```bash
@@ -177,6 +201,9 @@ Para o agendador e a fila, configure o cron do servidor:
 
 - No servidor, crie o `.env` (`cp .env.example .env`) com `APP_ENV=production`,
   `APP_DEBUG=false` e os dados do banco. O `.env` nunca vai para o Git.
+- Preencha a `APP_URL` (ex.: `https://www.empresa.com.br`): sem ela, os links de senha e de
+  confirmação de e-mail são recusados em produção.
+- Troque `MAIL_DRIVER=log` por `smtp` ou `http`; com `log`, nenhum e-mail sai.
 - Confira se a `APP_KEY` foi gerada (64 caracteres). Se estiver vazia, rode
   `php mucrm key:generate`.
 - Rode `php mucrm cache:compile` (depois de mudar o `.env`, `php mucrm cache:clear`).

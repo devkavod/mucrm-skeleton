@@ -200,6 +200,8 @@ return [
         'port' => env('WEBSOCKET_PORT', 8090),
         // Endereço para o navegador. Vazio: ws://localhost:8090/ws em local e /ws do site em produção
         'url' => env('WEBSOCKET_URL', ''),
+        // Sites que podem conectar, separados por vírgula. Vazio: qualquer um (a pessoa ainda precisa do login)
+        'allowed_origins' => env('WEBSOCKET_ALLOWED_ORIGINS', ''),
     ],
 
     // GET /up: o balanceador e o monitor de uptime. Checagens do projeto em app/health.php.
@@ -230,6 +232,8 @@ return [
         'tries' => 5,
         'backoff' => [30, 120, 600, 3600],
         'timeout' => 10,
+        // true: os webhooks de saída também podem ir para a rede interna (sistemas da empresa).
+        'allow_internal' => false,
         'incoming' => [
             // 'pagamentos' => ['secret' => env('WEBHOOK_PAGAMENTOS_SECRET', ''), 'tolerance' => 300],
         ],

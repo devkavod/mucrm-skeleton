@@ -12,7 +12,7 @@ class locale_handler extends handler
 {
     public function switch(string $locale): void
     {
-        $return = intended_url(route('home'));
+        $return = intended_url(to('home'));
 
         if (!translator::is_valid_locale($locale) || !in_array($locale, translator::available_locales(), true)) {
             redirect($return);

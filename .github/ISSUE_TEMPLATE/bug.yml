@@ -1,0 +1,46 @@
+name: Bug
+description: O projeto recém-criado não funciona como deveria.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "Bug de rota, ORM, fila ou comando `php mucrm`? Abra no [mucrm-framework](https://github.com/devkavod/mucrm-framework/issues/new/choose)."
+  - type: input
+    id: version
+    attributes:
+      label: Versão
+      description: "`php mucrm about` mostra."
+      placeholder: "3.49.1"
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: PHP, Composer e sistema
+      placeholder: "PHP 8.4, Composer 2.9, Windows 11"
+    validations:
+      required: true
+  - type: dropdown
+    id: stack
+    attributes:
+      label: Stack
+      options:
+        - PHP
+        - Vue
+        - React
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Passos para reproduzir
+      description: Os comandos, do começo.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: O que você esperava e o que aconteceu
+      description: Cole a mensagem de erro, sem senhas nem chaves.
+    validations:
+      required: true

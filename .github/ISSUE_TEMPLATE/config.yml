@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Documentação
+    url: https://mucrm.com.br/docs
+    about: Antes de abrir uma issue, veja se a resposta está na documentação.
+  - name: Sugestão ou bug do framework
+    url: https://github.com/devkavod/mucrm-framework/issues/new/choose
+    about: Funcionalidade nova, rotas, ORM, filas e comandos php mucrm.

@@ -9,3 +9,9 @@
 
 # O CLI precisa de LF para o shebang funcionar em Linux/macOS.
 mucrm text eol=lf
+
+# Do repositório, não do projeto: fora do composer create-project.
+/.github         export-ignore
+/CHANGELOG.md    export-ignore
+/CONTRIBUTING.md export-ignore
+/SECURITY.md     export-ignore
